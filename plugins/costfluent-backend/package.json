@@ -1,0 +1,63 @@
+{
+  "name": "@costfluent/backstage-plugin-backend",
+  "version": "0.0.0",
+  "description": "Backstage backend plugin answering a catalog entity's Costfluent cost from the Public API",
+  "license": "Apache-2.0",
+  "author": "Costfluent",
+  "homepage": "https://docs.costfluent.com/developers/backstage",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/costfluent/backstage-plugins.git",
+    "directory": "plugins/costfluent-backend"
+  },
+  "keywords": [
+    "backstage",
+    "costfluent",
+    "finops",
+    "cloud-costs"
+  ],
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "publishConfig": {
+    "access": "public",
+    "main": "dist/index.cjs.js",
+    "types": "dist/index.d.ts"
+  },
+  "backstage": {
+    "role": "backend-plugin",
+    "pluginId": "costfluent",
+    "pluginPackages": [
+      "@costfluent/backstage-plugin",
+      "@costfluent/backstage-plugin-backend"
+    ]
+  },
+  "files": [
+    "dist",
+    "config.d.ts"
+  ],
+  "configSchema": "config.d.ts",
+  "scripts": {
+    "build": "backstage-cli package build",
+    "lint": "backstage-cli package lint",
+    "test": "NODE_OPTIONS=--experimental-vm-modules backstage-cli package test",
+    "clean": "backstage-cli package clean",
+    "prepack": "backstage-cli package prepack",
+    "postpack": "backstage-cli package postpack"
+  },
+  "dependencies": {
+    "@backstage/backend-plugin-api": "^1.12.0",
+    "@backstage/catalog-model": "^1.10.3",
+    "@backstage/errors": "^1.4.0",
+    "@backstage/plugin-catalog-node": "^3.0.0",
+    "@costfluent/sdk": "^1.0.0",
+    "express": "^4.22.0",
+    "express-promise-router": "^4.1.1"
+  },
+  "devDependencies": {
+    "@backstage/backend-test-utils": "^1.12.0",
+    "@backstage/cli": "^0.36.8",
+    "@types/express": "^4.17.6",
+    "@types/supertest": "^6.0.2",
+    "supertest": "^7.0.0"
+  }
+}

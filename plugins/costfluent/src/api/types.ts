@@ -1,0 +1,82 @@
+/**
+ * The answer the backend plugin's `GET /entity/:namespace/:kind/:name` gives the card, the same shape
+ * as its `src/types.ts`, which `fixtures/contract.ts` holds this one to; the card's tests read
+ * `fixtures/entity-cost.json`, which the backend's router test asserts. Amounts are decimal strings, never floats,
+ * each with its currency.
+ */
+export type EntityCost = {
+  scope: EntityCostScope;
+  /** The window the total and the chart cover, inclusive. */
+  window: DateWindow;
+  /** The days the change compares against; null when there is none. */
+  previousWindow: DateWindow | null;
+  /**
+   * The window's last day the change counts, its last settled day, when its last days are still
+   * arriving; null when the change compares the whole window.
+   */
+  comparedThrough: string | null;
+  total: Amount | null;
+  /** Each currency's total, for a scope whose costs are in several and have no one total. */
+  totalsByCurrency: Amount[];
+  change: { amount: string | null; percent: number | null };
+  /** The last day whose data has settled, as the API states it. */
+  dataThrough: string | null;
+  daily: DailyCost[];
+  /** The AI models whose cost moved most between the two windows, largest change first. */
+  models: ModelChange[];
+  unitCost: UnitCost | null;
+  owner: Owner | null;
+  note: Note | null;
+  /** The console page that shows the same scope. */
+  consoleUrl: string;
+};
+
+export type EntityCostScope =
+  | { kind: 'segment'; segmentId: string }
+  | { kind: 'costReport'; costReportId: string }
+  | { kind: 'tag'; key: string; value: string };
+
+export type DateWindow = {
+  startDate: string;
+  endDate: string;
+};
+
+export type Amount = {
+  amount: string;
+  currency: string;
+};
+
+export type DailyCost = {
+  date: string;
+  cost: string;
+  currency: string;
+};
+
+export type ModelChange = {
+  model: string;
+  currency: string;
+  current: string;
+  previous: string;
+  change: string;
+};
+
+export type UnitCost = {
+  name: string;
+  unit: string;
+  average: string | null;
+  currency: string | null;
+  scale: number;
+};
+
+export type Owner = {
+  segment: string;
+  team: string | null;
+  product: string;
+  costCentre: string;
+};
+
+export type Note = {
+  date: string;
+  text: string | null;
+  url: string | null;
+};

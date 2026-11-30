@@ -1,0 +1,34 @@
+{
+  "name": "costfluent-backstage-plugins",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "plugins/*"
+  ],
+  "scripts": {
+    "tsc": "tsc",
+    "build": "npm run tsc && npm run build --workspaces",
+    "lint": "prettier --check . && npm run lint --workspaces",
+    "test": "npm run test --workspaces",
+    "pack": "npm pack --workspaces",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@backstage/cli": "^0.36.8",
+    "@backstage/cli-defaults": "^0.1.8",
+    "@jest/environment-jsdom-abstract": "^30.5.2",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/webpack-env": "^1.18.8",
+    "jest": "^30.5.2",
+    "jsdom": "^27.4.0",
+    "prettier": "^3.10.1",
+    "typescript": "~5.9.3"
+  },
+  "prettier": "@backstage/cli/config/prettier"
+}
