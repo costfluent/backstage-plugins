@@ -1,0 +1,102 @@
+name: release
+# Runs on a vX.Y.Z tag: writes the tag's version into both packages, type checks, lints, tests, builds
+# and packs them, and publishes the packed tarballs to npm with a provenance statement, the backend
+# plugin before the card.
+#
+# npm authenticates the publish job by trusted publishing (OIDC): on npmjs.com each package's trusted
+# publisher names this repository and release.yml, and no token is stored here. An NPM_TOKEN
+# repository secret, when set, is used instead; leave it unset otherwise. Only the publish job holds
+# the OIDC token; the build job, which installs packages and runs code, never does.
+on:
+  push:
+    tags: ['v*.*.*']
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      # No dependency cache: a tag run would restore what another ref wrote into a release.
+      - name: Setup node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      # Before the version is set: npm ci refuses workspace versions that differ from the lockfile.
+      - name: Install dependencies
+        run: npm ci
+      - name: Set version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::$TAG is not vX.Y.Z"; exit 1; }
+          npm pkg set "version=${TAG#v}" --workspaces
+      # Against the published @costfluent/sdk the lockfile names, so a release that reads a field the
+      # published client lacks fails here rather than at a customer's first request.
+      - name: Type check
+        run: npm run tsc
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: CI=1 npm test
+      - name: Build
+        run: npm run build --workspaces
+      - name: Pack
+        run: npm pack --workspaces
+      - name: Upload packages
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: packages
+          path: costfluent-backstage-plugin-*.tgz
+          if-no-files-found: error
+
+  publish:
+    name: publish
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # The OIDC token npm exchanges for a publish credential and signs the provenance with.
+      id-token: write
+    steps:
+      - name: Setup node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Download packages
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: packages
+      # A token, even an empty one, would replace trusted publishing, so it is set only when present.
+      # The backend goes first: the card only calls it. npm never takes a version twice, so a rerun
+      # after one of the two published skips the one npm already holds instead of failing on it.
+      - name: Publish
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -n "$NPM_TOKEN" ]; then
+            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          fi
+          tarballs=(costfluent-backstage-plugin-backend-*.tgz costfluent-backstage-plugin-[0-9]*.tgz)
+          for tarball in "${tarballs[@]}"; do
+            [ -f "$tarball" ] || { echo "::error::no $tarball was packed"; exit 1; }
+          done
+          for tarball in "${tarballs[@]}"; do
+            spec="$(tar -xOzf "$tarball" package/package.json | node -p 'const p = JSON.parse(require("fs").readFileSync(0, "utf8")); p.name + "@" + p.version')"
+            if [ -n "$(npm view "$spec" version 2>/dev/null)" ]; then
+              echo "$spec is already on npm; skipped"
+              continue
+            fi
+            npm publish "$tarball" --provenance --access public
+          done

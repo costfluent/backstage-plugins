@@ -1,0 +1,74 @@
+{
+  "scope": {
+    "kind": "segment",
+    "segmentId": "seg_PaymentsSegment000000A"
+  },
+  "window": {
+    "startDate": "2026-10-31",
+    "endDate": "2026-11-29"
+  },
+  "previousWindow": {
+    "startDate": "2026-10-01",
+    "endDate": "2026-10-30"
+  },
+  "comparedThrough": null,
+  "total": {
+    "amount": "1234.5600",
+    "currency": "EUR"
+  },
+  "totalsByCurrency": [
+    {
+      "amount": "1234.5600",
+      "currency": "EUR"
+    }
+  ],
+  "change": {
+    "amount": "234.5600",
+    "percent": 23.46
+  },
+  "dataThrough": "2026-11-28",
+  "daily": [
+    {
+      "date": "2026-11-01",
+      "cost": "40.05",
+      "currency": "EUR"
+    },
+    {
+      "date": "2026-11-02",
+      "cost": "41.10",
+      "currency": "EUR"
+    }
+  ],
+  "models": [
+    {
+      "model": "claude-sonnet-4-5",
+      "currency": "EUR",
+      "current": "100.25",
+      "previous": "30.10",
+      "change": "70.15"
+    },
+    {
+      "model": "nova-pro",
+      "currency": "EUR",
+      "current": "5.00",
+      "previous": "50.00",
+      "change": "-45.00"
+    },
+    {
+      "model": "gpt-5",
+      "currency": "EUR",
+      "current": "1.00",
+      "previous": "0",
+      "change": "1.00"
+    }
+  ],
+  "unitCost": null,
+  "owner": {
+    "segment": "Payments",
+    "team": "Payments team",
+    "product": "Checkout",
+    "costCentre": "CC-200"
+  },
+  "note": null,
+  "consoleUrl": "https://app.costfluent.com/cost-reports/new?ws=wsp_AAAAAAAAAAAAAAAAAAAAAA&filter=%22%5B%7B%5C%22field%5C%22%3A%5C%22Segment%5C%22%2C%5C%22operator%5C%22%3A%5C%22In%5C%22%2C%5C%22values%5C%22%3A%5B%5C%22seg_PaymentsSegment000000A%5C%22%5D%7D%5D%22&interval=Custom&from=2026-10-31&to=2026-11-29&granularity=Day"
+}
