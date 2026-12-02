@@ -20,8 +20,13 @@ export type EntityCost = {
   /** Each currency's total, for a scope whose costs are in several and have no one total. */
   totalsByCurrency: Amount[];
   change: { amount: string | null; percent: number | null };
-  /** The last day whose data has settled, as the API states it. */
+  /** The latest day every connection the scope reads has committed data for, as the API states it. */
   dataThrough: string | null;
+  /**
+   * The last day whose cost has settled, as the API states it; a day after it is still arriving and
+   * can still change, so it is no drop in spend.
+   */
+  settledThrough: string | null;
   daily: DailyCost[];
   /** The AI models whose cost moved most between the two windows, largest change first. */
   models: ModelChange[];

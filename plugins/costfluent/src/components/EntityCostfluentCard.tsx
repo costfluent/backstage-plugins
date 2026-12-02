@@ -129,6 +129,7 @@ export function EntityCostfluentCard() {
             days={chart.days}
             currency={chart.currency}
             locale={locale}
+            settledThrough={value.settledThrough}
           />
         </Section>
       )}

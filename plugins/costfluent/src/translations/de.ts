@@ -20,6 +20,7 @@ const de = {
     'Tägliche Kosten über {{days}} Tage, am höchsten {{high}} am {{date}}',
   'chart.day': 'Tag',
   'chart.cost': 'Kosten',
+  'chart.arriving': '(trifft noch ein)',
   'models.title': 'KI-Modelle mit Veränderung',
   'models.model': 'Modell',
   'models.change': 'Veränderung',
