@@ -53,6 +53,7 @@ export const summary: Schemas['CostSummaryResponse'] = {
   byProvider: [],
   historyFloor: null,
   dataThrough: '2026-11-28',
+  settledThrough: '2026-11-27',
   includesSampleData: false,
   comparedThrough: null,
 };
@@ -89,6 +90,7 @@ const meta = (totalRecords: number): Schemas['CostDataMeta'] => ({
   historyFloor: null,
   connectionsWithoutHours: [],
   dataThrough: '2026-11-28',
+  settledThrough: '2026-11-27',
   includesSampleData: false,
   dataVersion: 'v1',
 });
@@ -219,6 +221,7 @@ export const reportData: Schemas['CostReportDataResponse'] = {
   connectionsWithoutHours: [],
   forecast: null,
   dataThrough: '2026-11-02',
+  settledThrough: '2026-11-01',
   includesSampleData: false,
   unitCost: {
     metricId: 'bmt_AAAAAAAAAAAAAAAAAAAAAA',

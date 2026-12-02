@@ -400,6 +400,7 @@ describe('readEntityCost', () => {
       totalsByCurrency: [{ amount: '300.00', currency: 'EUR' }],
       change: { amount: '50.00', percent: 20 },
       dataThrough: '2026-11-02',
+      settledThrough: '2026-11-01',
       daily: [
         { date: '2026-11-01', cost: '150.00', currency: 'EUR' },
         { date: '2026-11-02', cost: '150.00', currency: 'EUR' },

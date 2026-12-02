@@ -407,6 +407,7 @@ async function filteredFigures(
       percent: summary.costChangePercent ?? null,
     },
     dataThrough: summary.dataThrough ?? null,
+    settledThrough: summary.settledThrough ?? null,
     daily: dailyCosts(daily),
     models: compared ? modelChanges(modelRows, compared) : [],
     unitCost: null,
@@ -486,6 +487,7 @@ async function reportFigures(
       percent: summary.changePercent ?? null,
     },
     dataThrough: data.dataThrough ?? null,
+    settledThrough: data.settledThrough ?? null,
     daily: reportDailyCosts(data),
     models: [],
     unitCost: data.unitCost

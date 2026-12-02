@@ -26,6 +26,7 @@ export const costfluentTranslationRef = createTranslationRef({
       summary: 'Daily cost over {{days}} days, highest {{high}} on {{date}}',
       day: 'Day',
       cost: 'Cost',
+      arriving: '(still arriving)',
     },
     models: {
       title: 'AI models that moved',
